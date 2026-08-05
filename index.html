@@ -100,7 +100,49 @@
     transition:transform .35s var(--ease), background .3s;
   }
   .nav-cta:hover{transform:translateY(-2px);background:var(--orange-deep);}
-  .nav-toggle{display:none;}
+  .nav-toggle{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:44px;height:44px;border-radius:50%;background:rgba(24,18,13,.06);
+    align-items:center;flex-shrink:0;
+  }
+  .nav-toggle span{
+    width:20px;height:2px;background:var(--black);border-radius:2px;
+    transition:transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu{
+    position:fixed;inset:0;z-index:999;background:var(--black);
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;
+    padding:0 40px;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .45s var(--ease), visibility .45s var(--ease);
+  }
+  .mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;}
+  .mobile-menu a{
+    color:var(--cream);font-family:'Baloo 2';font-weight:700;font-size:32px;
+    padding:14px 0;opacity:0;transform:translateY(18px);
+    transition:opacity .5s var(--ease), transform .5s var(--ease), color .3s;
+  }
+  .mobile-menu.open a{opacity:1;transform:translateY(0);}
+  .mobile-menu.open a:nth-child(1){transition-delay:.08s;}
+  .mobile-menu.open a:nth-child(2){transition-delay:.14s;}
+  .mobile-menu.open a:nth-child(3){transition-delay:.2s;}
+  .mobile-menu.open a:nth-child(4){transition-delay:.26s;}
+  .mobile-menu.open a:nth-child(5){transition-delay:.32s;}
+  .mobile-menu a:hover{color:var(--orange);}
+  .mobile-menu .mobile-cta{
+    margin-top:28px;background:var(--orange);color:var(--black);
+    padding:16px 30px;border-radius:100px;font-weight:700;font-size:16px;
+    display:inline-flex;align-items:center;gap:10px;
+    opacity:0;transform:translateY(18px);
+    transition:opacity .5s var(--ease) .38s, transform .5s var(--ease) .38s;
+  }
+  .mobile-menu.open .mobile-cta{opacity:1;transform:translateY(0);}
+  body.menu-open{overflow:hidden;}
 
   /* ---------- HERO ---------- */
   .hero{
@@ -275,6 +317,7 @@
     background:var(--black);border-radius:100px;transition:transform .55s var(--ease);z-index:0;
   }
   .gallery-switch[data-active="gato"] .g-thumb{transform:translateX(100%);}
+  .gallery-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px;}
   .product-video{
     position:relative;border-radius:var(--radius-md);overflow:hidden;margin-bottom:44px;
     max-width:420px;box-shadow:0 14px 40px rgba(24,18,13,.14);
@@ -285,12 +328,37 @@
     background:linear-gradient(0deg, rgba(24,18,13,.82), transparent 90%);
     color:var(--cream);font-size:13.5px;font-weight:600;
   }
-  .gallery-track-wrap{overflow:hidden;margin:0 -40px;padding:0 40px;cursor:grab;}
+
+  /* ---------- CAROUSEL (reusable: produtos + depoimentos) ---------- */
+  .section-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:60px;}
+  .section-head-row .section-head{margin-bottom:0;}
+  .carousel-nav{display:flex;gap:10px;flex-shrink:0;}
+  .carousel-btn{
+    width:48px;height:48px;border-radius:50%;background:var(--white);
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(24,18,13,.1);
+    transition:transform .3s var(--ease), opacity .3s var(--ease), box-shadow .3s var(--ease);
+    flex-shrink:0;
+  }
+  .carousel-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,18,13,.18);}
+  .carousel-btn:disabled{opacity:.3;pointer-events:none;transform:none;}
+  .carousel-btn svg{width:18px;height:18px;color:var(--black);}
+  .services .carousel-btn, .hours .carousel-btn{background:var(--black-soft);}
+  .services .carousel-btn svg, .hours .carousel-btn svg{color:var(--cream);}
+
+  .carousel-track-wrap{
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    scroll-snap-type:x mandatory;scroll-behavior:smooth;cursor:grab;user-select:none;
+  }
+  .carousel-track-wrap::-webkit-scrollbar{display:none;}
+  .carousel-track-wrap.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;}
+  .carousel-track-wrap.dragging .gallery-item, .carousel-track-wrap.dragging .t-card{pointer-events:none;}
+
+  .gallery-track-wrap{margin:0 -40px;padding:0 40px;}
   .gallery-track{display:flex;gap:22px;width:max-content;}
   .gallery-item{
     width:240px;flex-shrink:0;border-radius:var(--radius-md);overflow:hidden;
     background:var(--white);box-shadow:0 10px 34px rgba(24,18,13,.08);
-    display:flex;flex-direction:column;
+    display:flex;flex-direction:column;scroll-snap-align:start;
   }
   .gallery-item .g-photo{
     width:100%;height:220px;background:#FBF6EC;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -324,11 +392,10 @@
 
   /* ---------- TESTIMONIALS ---------- */
   .testimonials{background:var(--cream);}
-  .t-track-wrap{overflow:hidden;}
   .t-track{display:flex;gap:24px;width:max-content;}
   .t-card{
     width:400px;background:var(--white);border-radius:var(--radius-md);padding:34px;
-    box-shadow:0 10px 40px rgba(24,18,13,.06);flex-shrink:0;
+    box-shadow:0 10px 40px rgba(24,18,13,.06);flex-shrink:0;scroll-snap-align:start;
   }
   .t-stars{display:flex;gap:4px;margin-bottom:18px;color:var(--yellow);}
   .t-stars svg{width:16px;height:16px;}
@@ -382,21 +449,81 @@
   .reveal{opacity:0;transform:translateY(36px);}
 
   /* ---------- RESPONSIVE ---------- */
+
+  /* Tablet */
   @media (max-width:980px){
     .wrap{padding:0 24px;}
     .nav-links{display:none;}
+    .nav-toggle{display:flex;}
     .about-grid, .hours-grid{grid-template-columns:1fr;gap:50px;}
     .services-grid{grid-template-columns:1fr 1fr;}
-    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
     .pet-switch{right:24px;bottom:24px;}
+    .gallery-track-wrap{margin:0 -24px;padding:0 24px;}
+    .section-head-row{margin-bottom:44px;}
   }
+
+  /* Small tablet / large phone */
+  @media (max-width:768px){
+    .section-pad{padding:110px 0;}
+    .hero{padding-top:110px;}
+    .about-visual{aspect-ratio:1/0.9;}
+    .float-card{padding:14px 18px;}
+    .float-card .num{font-size:19px;}
+    .contact-card{padding:30px;}
+    .t-card{width:320px;padding:28px;}
+    .gallery-item{width:210px;}
+  }
+
+  /* Phone */
   @media (max-width:640px){
+    header.nav{padding:16px 0;}
+    header.nav.scrolled{padding:10px 0;}
+    .logo-img{width:56px;height:56px;}
+    header.nav.scrolled .logo-img{width:46px;height:46px;}
+    .nav-cta span.cta-text{display:none;}
+    .nav-cta{padding:12px;}
+
+    .hero{flex-direction:column;align-items:flex-start;padding-top:130px;padding-bottom:70px;min-height:auto;}
+    .hero h1{font-size:clamp(34px,9vw,44px);}
+    .hero-sub{max-width:100%;font-size:16.5px;margin-top:20px;}
+    .hero-actions{margin-top:32px;gap:12px;}
+    .btn-primary{padding:16px 26px;font-size:14.5px;}
+    .pet-switch{position:static;margin-top:36px;align-self:flex-start;}
+    .hero-scroll{display:none;}
+
     .services-grid{grid-template-columns:1fr;}
-    .footer-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:36px;}
     .about-stats{flex-wrap:wrap;gap:24px;}
-    .hero-sub{max-width:100%;}
-    .pet-switch{display:none;}
-    .section-pad{padding:90px 0;}
+    .about-stats div strong{font-size:28px;}
+    .section-pad{padding:80px 0;}
+    .section-head{margin-bottom:44px;}
+    .section-head h2{font-size:clamp(28px,7vw,36px);}
+
+    .gallery-switch{width:100%;}
+    .gallery-switch button{flex:1;padding:12px 16px;font-size:14px;justify-content:center;}
+    .gallery-toolbar{gap:16px;}
+    .carousel-btn{width:40px;height:40px;}
+    .carousel-btn svg{width:15px;height:15px;}
+    .section-head-row{margin-bottom:32px;}
+    .product-video{max-width:100%;}
+    .product-video video{height:200px;}
+    .gallery-item{width:180px;}
+    .gallery-item .g-photo{height:170px;padding:14px;}
+
+    .t-card{width:280px;padding:24px;}
+
+    .cta-final{padding:90px 0;}
+    .contact-row{align-items:center;}
+
+    .footer-bottom{flex-direction:column;align-items:flex-start;gap:16px;}
+  }
+
+  /* Very small phone */
+  @media (max-width:380px){
+    .wrap{padding:0 18px;}
+    .hero h1{font-size:30px;}
+    .switch-track{width:160px;height:66px;}
   }
 </style>
 </head>
@@ -417,10 +544,26 @@
     </nav>
     <a href="https://wa.me/5511945531379" target="_blank" class="nav-cta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.3 4.9 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8Z"/></svg>
-      Peça pelo Whats
+      <span class="cta-text">Peça pelo Whats</span>
     </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+
+<!-- ================= MENU MOBILE ================= -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre">Sobre</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#horario">Horário</a>
+  <a href="#depoimentos">Avaliações</a>
+  <a href="https://wa.me/5511945531379" target="_blank" class="mobile-cta">
+    Peça pelo WhatsApp
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</div>
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
@@ -538,17 +681,27 @@
       <h2>Produtos pensados pra cada espécie.</h2>
       <p>Rações, petiscos, brinquedos e itens de cuidado — selecione a espécie e veja o que temos disponível na loja.</p>
     </div>
-    <div class="gallery-switch" id="gallerySwitch" data-active="cao">
-      <div class="g-thumb"></div>
-      <button class="active" data-val="cao">Para cães</button>
-      <button data-val="gato">Para gatos</button>
+    <div class="gallery-toolbar">
+      <div class="gallery-switch" id="gallerySwitch" data-active="cao">
+        <div class="g-thumb"></div>
+        <button class="active" data-val="cao">Para cães</button>
+        <button data-val="gato">Para gatos</button>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn carousel-prev" id="galleryPrev" aria-label="Produto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="carousel-btn carousel-next" id="galleryNext" aria-label="Próximo produto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
     <div class="product-video reveal">
       <video src="assets/videos/petiscos-caes.mp4" autoplay muted loop playsinline></video>
       <span class="product-video-caption">Direto da loja: nossas prateleiras de petiscos</span>
     </div>
   </div>
-  <div class="gallery-track-wrap wrap">
+  <div class="carousel-track-wrap gallery-track-wrap wrap" id="galleryTrackWrap">
     <div class="gallery-track" id="galleryTrack">
       <!-- populated by JS -->
     </div>
@@ -587,12 +740,22 @@
 <!-- ================= DEPOIMENTOS ================= -->
 <section class="testimonials section-pad" id="depoimentos">
   <div class="wrap">
-    <div class="section-head">
-      <span class="tag">Quem já veio, aprova</span>
-      <h2>Tutores satisfeitos, patinhas felizes.</h2>
+    <div class="section-head-row">
+      <div class="section-head">
+        <span class="tag">Quem já veio, aprova</span>
+        <h2>Tutores satisfeitos, patinhas felizes.</h2>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn carousel-prev" id="testimonialPrev" aria-label="Depoimento anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="carousel-btn carousel-next" id="testimonialNext" aria-label="Próximo depoimento">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
-  <div class="t-track-wrap wrap">
+  <div class="carousel-track-wrap t-track-wrap wrap" id="tTrackWrap">
     <div class="t-track" id="tTrack">
       <div class="t-card">
         <div class="t-stars">★★★★★</div>
@@ -683,6 +846,26 @@ const sections = ['sobre','servicos','produtos','horario','depoimentos'].map(id=
 window.addEventListener('scroll', ()=>{
   nav.classList.toggle('scrolled', window.scrollY > 40);
 });
+
+/* -------- Mobile menu -------- */
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+function closeMobileMenu(){
+  navToggle.classList.remove('open');
+  navToggle.setAttribute('aria-expanded','false');
+  mobileMenu.classList.remove('open');
+  document.body.classList.remove('menu-open');
+}
+function toggleMobileMenu(){
+  const isOpen = mobileMenu.classList.toggle('open');
+  navToggle.classList.toggle('open', isOpen);
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  document.body.classList.toggle('menu-open', isOpen);
+}
+navToggle.addEventListener('click', toggleMobileMenu);
+mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', closeMobileMenu));
+window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeMobileMenu(); });
+window.addEventListener('resize', ()=>{ if(window.innerWidth > 980) closeMobileMenu(); });
 
 sections.forEach((sec, i)=>{
   ScrollTrigger.create({
@@ -781,6 +964,64 @@ const galleryData = {
   ]
 };
 const galleryTrack = document.getElementById('galleryTrack');
+
+/* -------- Reusable carousel: arrows + mouse-drag (touch scrolls natively) -------- */
+function initCarousel(wrapEl, prevBtn, nextBtn){
+  if(!wrapEl || !prevBtn || !nextBtn) return null;
+
+  function itemWidth(){
+    const item = wrapEl.querySelector('.gallery-item, .t-card');
+    return item ? item.getBoundingClientRect().width + 22 : wrapEl.clientWidth * 0.85;
+  }
+  function updateButtons(){
+    const max = wrapEl.scrollWidth - wrapEl.clientWidth - 2;
+    prevBtn.disabled = wrapEl.scrollLeft <= 2;
+    nextBtn.disabled = wrapEl.scrollLeft >= max;
+  }
+  prevBtn.addEventListener('click', ()=> wrapEl.scrollBy({left:-itemWidth(), behavior:'smooth'}));
+  nextBtn.addEventListener('click', ()=> wrapEl.scrollBy({left:itemWidth(), behavior:'smooth'}));
+  wrapEl.addEventListener('scroll', updateButtons, {passive:true});
+  window.addEventListener('resize', updateButtons);
+
+  /* mouse / pen drag-to-scroll — touch is left to the browser's native swipe */
+  let isDown=false, startX=0, startScroll=0;
+  wrapEl.addEventListener('pointerdown', (e)=>{
+    if(e.pointerType === 'touch') return;
+    isDown = true;
+    startX = e.clientX;
+    startScroll = wrapEl.scrollLeft;
+    wrapEl.classList.add('dragging');
+    wrapEl.setPointerCapture(e.pointerId);
+  });
+  wrapEl.addEventListener('pointermove', (e)=>{
+    if(!isDown) return;
+    wrapEl.scrollLeft = startScroll - (e.clientX - startX);
+  });
+  function endDrag(){
+    if(!isDown) return;
+    isDown = false;
+    wrapEl.classList.remove('dragging');
+    updateButtons();
+  }
+  wrapEl.addEventListener('pointerup', endDrag);
+  wrapEl.addEventListener('pointerleave', endDrag);
+  wrapEl.addEventListener('pointercancel', endDrag);
+
+  updateButtons();
+  return { refresh(){ wrapEl.scrollLeft = 0; updateButtons(); } };
+}
+
+const galleryCarousel = initCarousel(
+  document.getElementById('galleryTrackWrap'),
+  document.getElementById('galleryPrev'),
+  document.getElementById('galleryNext')
+);
+const testimonialCarousel = initCarousel(
+  document.getElementById('tTrackWrap'),
+  document.getElementById('testimonialPrev'),
+  document.getElementById('testimonialNext')
+);
+
 function renderGallery(pet){
   galleryTrack.innerHTML = galleryData[pet].map(item=>`
     <div class="gallery-item">
@@ -793,8 +1034,10 @@ function renderGallery(pet){
     </div>
   `).join('');
   gsap.from('.gallery-item', {opacity:0, y:24, stagger:0.05, duration:.6, ease:'power3.out'});
+  if(galleryCarousel) galleryCarousel.refresh();
 }
 renderGallery('cao');
+if(testimonialCarousel) testimonialCarousel.refresh();
 
 const gallerySwitch = document.getElementById('gallerySwitch');
 gallerySwitch.addEventListener('click', (e)=>{
@@ -804,16 +1047,6 @@ gallerySwitch.addEventListener('click', (e)=>{
   gallerySwitch.dataset.active = val;
   gallerySwitch.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b===btn));
   renderGallery(val);
-});
-
-/* -------- Draggable-ish horizontal scroll for gallery & testimonials (simple wheel->x) -------- */
-[document.querySelector('.gallery-track-wrap'), document.querySelector('.t-track-wrap')].forEach(wrap=>{
-  wrap.addEventListener('wheel', (e)=>{
-    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
-      wrap.scrollLeft += e.deltaY;
-      e.preventDefault();
-    }
-  }, {passive:false});
 });
 
 /* -------- Mobile nav (simple fallback: smooth scroll only, no complex hamburger for prototype) -------- */
