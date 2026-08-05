@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Pet — A segunda casa do seu melhor amigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange: #FF7A1E;
+    --orange-deep: #E85D04;
+    --black: #18120D;
+    --black-soft: #241B14;
+    --cream: #FFF6EA;
+    --cream-dim: #F5E9D6;
+    --brown: #6B4226;
+    --green: #3F7856;
+    --yellow: #FFC145;
+    --white: #FFFFFF;
+    --radius-lg: 32px;
+    --radius-md: 20px;
+    --radius-sm: 12px;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:auto;}
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--cream);
+    color:var(--black);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;border:none;cursor:pointer;background:none;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px;}
+  ::selection{background:var(--orange);color:var(--white);}
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    padding:22px 0;
+    transition:padding .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  header.nav.scrolled{
+    padding:12px 0;
+    background:rgba(255,246,234,0.88);
+    backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px rgba(24,18,13,0.08);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:22px;color:var(--black);}
+  .logo-img{
+    width:72px;height:72px;border-radius:50%;object-fit:cover;
+    box-shadow:0 6px 18px rgba(24,18,13,.22), 0 0 0 4px rgba(255,122,30,.18);
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease), filter .5s var(--ease), width .4s var(--ease), height .4s var(--ease);
+    animation:logoPulse 3.2s ease-in-out infinite;
+  }
+  .logo:hover .logo-img{
+    transform:scale(1.14) rotate(-6deg);
+    box-shadow:0 14px 32px rgba(24,18,13,.32), 0 0 0 7px rgba(255,122,30,.4);
+    filter:brightness(1.05);
+    animation-play-state:paused;
+  }
+  @keyframes logoPulse{
+    0%,100%{ box-shadow:0 6px 18px rgba(24,18,13,.22), 0 0 0 4px rgba(255,122,30,.18); }
+    50%{ box-shadow:0 6px 18px rgba(24,18,13,.22), 0 0 0 9px rgba(255,122,30,.04); }
+  }
+  header.nav.scrolled .logo-img{width:56px;height:56px;}
+  .nav-links{display:flex;gap:6px;align-items:center;background:rgba(24,18,13,0.04);padding:6px;border-radius:100px;}
+  header.nav.scrolled .nav-links{background:rgba(24,18,13,0.06);}
+  .nav-links a{
+    position:relative;padding:10px 18px;border-radius:100px;font-weight:600;font-size:14.5px;color:var(--brown);
+    transition:color .3s;
+  }
+  .nav-links a.active, .nav-links a:hover{color:var(--black);}
+  .nav-links a.active::after{
+    content:'';position:absolute;inset:0;background:var(--white);border-radius:100px;z-index:-1;
+    box-shadow:0 3px 10px rgba(24,18,13,0.08);
+  }
+  .nav-cta{
+    display:flex;align-items:center;gap:8px;
+    background:var(--black);color:var(--cream);
+    padding:12px 22px;border-radius:100px;font-weight:700;font-size:14.5px;
+    transition:transform .35s var(--ease), background .3s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);background:var(--orange-deep);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:var(--black);
+    color:var(--cream);
+    overflow:hidden;
+    display:flex;align-items:center;
+    padding-top:120px;
+  }
+  .hero-blob{
+    position:absolute; top:-20%; right:-15%; width:70vw; height:70vw; max-width:900px; max-height:900px;
+    background:radial-gradient(circle at 35% 35%, var(--orange) 0%, var(--orange-deep) 55%, transparent 72%);
+    filter:blur(10px);
+    opacity:.85;
+    border-radius:50%;
+  }
+  .hero-paws{position:absolute;inset:0;pointer-events:none;opacity:.12;}
+  .hero-paws svg{position:absolute;}
+  .hero-inner{position:relative;z-index:2;width:100%;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--yellow);margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:8px;height:8px;background:var(--yellow);border-radius:50%;}
+  .hero h1{
+    font-size:clamp(42px, 6.4vw, 92px);
+    color:var(--cream);
+    max-width:920px;
+  }
+  .hero h1 em{font-style:normal;color:var(--orange);position:relative;}
+  .hero-sub{
+    margin-top:28px;font-size:19px;max-width:520px;color:#D9CFC1;line-height:1.55;
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap;align-items:center;}
+  .btn-primary{
+    background:var(--orange);color:var(--black);
+    padding:18px 34px;border-radius:100px;font-weight:700;font-size:16px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+    box-shadow:0 0 0 0 rgba(255,122,30,0.5);
+  }
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 30px rgba(255,122,30,0.35);}
+  .btn-ghost{
+    color:var(--cream);padding:18px 8px;font-weight:600;font-size:16px;
+    display:inline-flex;align-items:center;gap:8px;border-bottom:2px solid rgba(255,246,234,.25);
+    transition:border-color .3s;
+  }
+  .btn-ghost:hover{border-color:var(--cream);}
+
+  /* pet switch — signature element */
+  .pet-switch{
+    position:absolute; right:6%; bottom:9%; z-index:3;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .switch-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D9CFC1;font-weight:700;}
+  .switch-track{
+    position:relative; width:180px; height:74px; background:rgba(255,246,234,0.1);
+    border:1px solid rgba(255,246,234,0.25); border-radius:100px; padding:6px; display:flex;
+    backdrop-filter:blur(6px);
+  }
+  .switch-option{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+    font-weight:700; font-size:14px; z-index:2; color:#D9CFC1; transition:color .4s;
+    cursor:pointer;
+  }
+  .switch-option.on{color:var(--black);}
+  .switch-thumb{
+    position:absolute; top:6px; left:6px; width:calc(50% - 6px); height:calc(100% - 12px);
+    background:var(--cream); border-radius:100px;
+    transition:transform .55s var(--ease);
+  }
+  .switch-track[data-pet="gato"] .switch-thumb{transform:translateX(100%);}
+  .switch-option svg{width:20px;height:20px;}
+
+  .hero-scroll{
+    position:absolute; left:40px; bottom:36px; display:flex; align-items:center; gap:10px;
+    color:#D9CFC1; font-size:13px; font-weight:600; letter-spacing:.06em;
+  }
+  .hero-scroll .line{width:1px;height:38px;background:linear-gradient(#D9CFC1, transparent);
+    animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{0%{opacity:0;transform:scaleY(0);transform-origin:top;}30%{opacity:1;transform:scaleY(1);transform-origin:top;}70%{opacity:1;transform:scaleY(1);transform-origin:bottom;}100%{opacity:0;transform:scaleY(0);transform-origin:bottom;}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-section{background:var(--orange);padding:22px 0;overflow:hidden;position:relative;border-bottom:1px solid rgba(24,18,13,.08);}
+  .marquee-track{display:flex;gap:56px;white-space:nowrap;width:max-content;}
+  .marquee-track span{
+    font-family:'Baloo 2';font-weight:700;font-size:22px;color:var(--black);
+    display:flex;align-items:center;gap:16px;
+  }
+  .marquee-track span::after{content:'●';font-size:10px;color:var(--black);opacity:.4;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{position:relative;}
+  .section-pad{padding:140px 0;}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);margin-bottom:18px;
+  }
+  .tag::before{content:'';width:22px;height:2px;background:var(--orange-deep);}
+  .section-head{max-width:640px;margin-bottom:70px;}
+  .section-head h2{font-size:clamp(32px,4.2vw,56px);color:var(--black);}
+  .section-head p{margin-top:18px;font-size:17px;color:var(--brown);line-height:1.6;}
+
+  /* ---------- SOBRE ---------- */
+  .about{background:var(--cream);}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center;}
+  .about-visual{
+    position:relative;aspect-ratio:1/1.05;border-radius:var(--radius-lg);
+    background:linear-gradient(155deg, var(--orange) 0%, var(--orange-deep) 100%);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .about-visual video{width:100%;height:100%;object-fit:cover;}
+  .about-visual .float-card{
+    position:absolute;background:var(--white);border-radius:var(--radius-md);padding:18px 22px;
+    box-shadow:0 20px 50px rgba(24,18,13,.18);display:flex;align-items:center;gap:12px;
+  }
+  .float-card.c1{top:8%;left:-8%;}
+  .float-card.c2{bottom:10%;right:-10%;}
+  .float-card .num{font-family:'Baloo 2';font-weight:800;font-size:22px;color:var(--orange-deep);}
+  .float-card .lbl{font-size:12px;color:var(--brown);font-weight:600;}
+  .about-copy p{font-size:17px;line-height:1.7;color:var(--brown);margin-bottom:20px;}
+  .about-stats{display:flex;gap:40px;margin-top:36px;}
+  .about-stats div strong{display:block;font-family:'Baloo 2';font-size:34px;color:var(--black);}
+  .about-stats div span{font-size:13px;color:var(--brown);font-weight:600;}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--black);color:var(--cream);}
+  .services .section-head h2, .services .tag{color:var(--cream);}
+  .services .tag{color:var(--orange);}
+  .services .section-head p{color:#C9BEAF;}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .service-card{
+    background:var(--black-soft);border:1px solid rgba(255,246,234,.08);border-radius:var(--radius-md);
+    padding:34px;transition:transform .5s var(--ease), background .5s var(--ease), border-color .5s;
+    position:relative; overflow:hidden;
+  }
+  .service-card::before{
+    content:'';position:absolute;inset:0;background:linear-gradient(155deg,var(--orange),var(--orange-deep));
+    opacity:0;transition:opacity .5s var(--ease);z-index:0;
+  }
+  .service-card:hover{transform:translateY(-8px);border-color:transparent;}
+  .service-card:hover::before{opacity:1;}
+  .service-card > *{position:relative;z-index:1;}
+  .service-card .icon{
+    width:52px;height:52px;border-radius:14px;background:rgba(255,122,30,.14);
+    display:flex;align-items:center;justify-content:center;margin-bottom:26px;transition:background .5s;
+  }
+  .service-card:hover .icon{background:rgba(24,18,13,.18);}
+  .service-card .icon svg{width:26px;height:26px;color:var(--orange);transition:color .5s;}
+  .service-card:hover .icon svg{color:var(--black);}
+  .service-card h3{font-size:21px;margin-bottom:10px;transition:color .5s;}
+  .service-card p{font-size:14.5px;color:#B9AC9A;line-height:1.6;transition:color .5s;}
+  .service-card:hover h3, .service-card:hover p{color:var(--black);}
+
+  /* ---------- PET TOGGLE GALLERY (signature 2) ---------- */
+  .gallery{background:var(--cream-dim);}
+  .gallery-switch{
+    display:inline-flex;background:var(--white);padding:6px;border-radius:100px;margin-bottom:50px;
+    box-shadow:0 10px 30px rgba(24,18,13,.06);
+  }
+  .gallery-switch button{
+    padding:14px 30px;border-radius:100px;font-weight:700;font-size:15px;color:var(--brown);
+    display:flex;align-items:center;gap:8px;transition:color .4s;position:relative;z-index:1;
+  }
+  .gallery-switch button.active{color:var(--white);}
+  .gallery-switch{position:relative;}
+  .gallery-switch .g-thumb{
+    position:absolute;top:6px;left:6px;height:calc(100% - 12px);width:calc(50% - 6px);
+    background:var(--black);border-radius:100px;transition:transform .55s var(--ease);z-index:0;
+  }
+  .gallery-switch[data-active="gato"] .g-thumb{transform:translateX(100%);}
+  .product-video{
+    position:relative;border-radius:var(--radius-md);overflow:hidden;margin-bottom:44px;
+    max-width:420px;box-shadow:0 14px 40px rgba(24,18,13,.14);
+  }
+  .product-video video{width:100%;height:260px;object-fit:cover;display:block;}
+  .product-video-caption{
+    position:absolute;left:0;right:0;bottom:0;padding:16px 20px;
+    background:linear-gradient(0deg, rgba(24,18,13,.82), transparent 90%);
+    color:var(--cream);font-size:13.5px;font-weight:600;
+  }
+  .gallery-track-wrap{overflow:hidden;margin:0 -40px;padding:0 40px;cursor:grab;}
+  .gallery-track{display:flex;gap:22px;width:max-content;}
+  .gallery-item{
+    width:240px;flex-shrink:0;border-radius:var(--radius-md);overflow:hidden;
+    background:var(--white);box-shadow:0 10px 34px rgba(24,18,13,.08);
+    display:flex;flex-direction:column;
+  }
+  .gallery-item .g-photo{
+    width:100%;height:220px;background:#FBF6EC;display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .gallery-item .g-photo img{max-width:100%;max-height:100%;object-fit:contain;}
+  .gallery-item .g-caption{padding:18px 20px 22px;}
+  .gallery-item .g-caption .g-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-deep);}
+  .gallery-item .g-caption span.g-name{display:block;font-weight:700;font-family:'Baloo 2';font-size:17px;margin-top:6px;color:var(--black);}
+  .gallery-item .g-caption p{font-size:13px;color:var(--brown);margin-top:6px;line-height:1.4;}
+
+  /* ---------- HOURS / LOCATION ---------- */
+  .hours{background:var(--black);color:var(--cream);}
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+  .hours-list{list-style:none;}
+  .hours-list li{
+    display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid rgba(255,246,234,.1);
+    font-size:17px;
+  }
+  .hours-list li strong{font-family:'Baloo 2';font-size:18px;font-weight:600;}
+  .hours-list li span{color:var(--orange);font-weight:700;}
+  .contact-card{background:var(--black-soft);border-radius:var(--radius-md);padding:40px;border:1px solid rgba(255,246,234,.08);}
+  .contact-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px;}
+  .contact-row .icon{
+    width:44px;height:44px;border-radius:12px;background:rgba(255,122,30,.15);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .contact-row .icon svg{width:20px;height:20px;color:var(--orange);}
+  .contact-row h4{font-size:15px;margin-bottom:4px;}
+  .contact-row p{font-size:14.5px;color:#B9AC9A;}
+  .contact-row a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--cream);}
+  .t-track-wrap{overflow:hidden;}
+  .t-track{display:flex;gap:24px;width:max-content;}
+  .t-card{
+    width:400px;background:var(--white);border-radius:var(--radius-md);padding:34px;
+    box-shadow:0 10px 40px rgba(24,18,13,.06);flex-shrink:0;
+  }
+  .t-stars{display:flex;gap:4px;margin-bottom:18px;color:var(--yellow);}
+  .t-stars svg{width:16px;height:16px;}
+  .t-card p{font-size:16px;color:var(--brown);line-height:1.6;margin-bottom:24px;}
+  .t-who{display:flex;align-items:center;gap:12px;}
+  .t-avatar{width:42px;height:42px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--black);font-weight:800;font-family:'Baloo 2';}
+  .t-who strong{display:block;font-size:14.5px;}
+  .t-who span{font-size:12.5px;color:var(--brown);}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{background:var(--orange);padding:130px 0;text-align:center;position:relative;overflow:hidden;}
+  .cta-final::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 20% 20%, rgba(255,255,255,.25), transparent 40%),
+               radial-gradient(circle at 85% 80%, rgba(24,18,13,.12), transparent 45%);
+  }
+  .cta-final h2{position:relative;font-size:clamp(34px,5vw,64px);color:var(--black);max-width:760px;margin:0 auto 30px;}
+  .cta-final p{position:relative;font-size:18px;color:var(--black-soft);max-width:520px;margin:0 auto 40px;}
+  .cta-final .btn-primary{background:var(--black);color:var(--cream);position:relative;}
+  .cta-final .btn-primary:hover{box-shadow:0 14px 30px rgba(24,18,13,.3);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--black);color:var(--cream);padding:90px 0 34px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:70px;}
+  .footer-logo-img{
+    width:88px;height:88px;border-radius:50%;object-fit:cover;margin-bottom:18px;
+    box-shadow:0 0 0 4px rgba(255,122,30,.18);
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .footer-logo-img:hover{
+    transform:scale(1.1) rotate(-6deg);
+    box-shadow:0 0 0 7px rgba(255,122,30,.35);
+  }
+  .footer-grid p{color:#B9AC9A;font-size:14.5px;line-height:1.6;max-width:280px;}
+  .footer-col h5{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#B9AC9A;margin-bottom:20px;}
+  .footer-col a{display:block;font-size:14.5px;color:var(--cream);margin-bottom:14px;opacity:.85;transition:opacity .3s;}
+  .footer-col a:hover{opacity:1;color:var(--orange);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:30px;
+    border-top:1px solid rgba(255,246,234,.1);font-size:13px;color:#8A7C69;flex-wrap:wrap;gap:12px;
+  }
+  .socials{display:flex;gap:12px;}
+  .socials a{
+    width:38px;height:38px;border-radius:50%;background:rgba(255,246,234,.06);
+    display:flex;align-items:center;justify-content:center;transition:background .3s, transform .3s;
+  }
+  .socials a:hover{background:var(--orange);transform:translateY(-3px);}
+  .socials a svg{width:16px;height:16px;}
+
+  /* ---------- REVEAL ANIM HELPERS ---------- */
+  .reveal{opacity:0;transform:translateY(36px);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .wrap{padding:0 24px;}
+    .nav-links{display:none;}
+    .about-grid, .hours-grid{grid-template-columns:1fr;gap:50px;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .pet-switch{right:24px;bottom:24px;}
+  }
+  @media (max-width:640px){
+    .services-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .about-stats{flex-wrap:wrap;gap:24px;}
+    .hero-sub{max-width:100%;}
+    .pet-switch{display:none;}
+    .section-pad{padding:90px 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <img src="assets/brand/market-pet-logo.jpg" alt="Market Pet" class="logo-img">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre" class="active">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#horario">Horário</a>
+      <a href="#depoimentos">Avaliações</a>
+    </nav>
+    <a href="https://wa.me/5511945531379" target="_blank" class="nav-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.3 4.9 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8Z"/></svg>
+      Peça pelo Whats
+    </a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-blob"></div>
+  <div class="hero-paws" id="heroPaws"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Vila Ré · São Paulo</span>
+    <h1>A segunda casa <br> do seu <em>melhor amigo</em>.</h1>
+    <p class="hero-sub">Ração, farmácia, aquarismo, cosméticos de cuidado e delivery — tudo o que seu cão ou gato precisa, com carinho de quem entende de pet. E se acabar, a gente leva até você.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511945531379" target="_blank" class="btn-primary">
+        Peça seu delivery agora
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#servicos" class="btn-ghost">Ver todos os serviços →</a>
+    </div>
+  </div>
+
+  <div class="pet-switch">
+    <span class="switch-label">Sua companhia é...</span>
+    <div class="switch-track" id="petSwitch" data-pet="cao">
+      <div class="switch-thumb"></div>
+      <div class="switch-option on" data-val="cao">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 8.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11-1a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM6 13a2.3 2.3 0 1 1-4 0 2.3 2.3 0 0 1 4 0Zm16 0a2.3 2.3 0 1 1-4 0 2.3 2.3 0 0 1 4 0Zm-8-2c-3 0-6.5 2.6-6.5 6.2 0 2.4 1.8 3.8 3.9 3.8 1.1 0 1.9-.5 2.6-.5s1.5.5 2.6.5c2.1 0 3.9-1.4 3.9-3.8 0-3.6-3.5-6.2-6.5-6.2Z"/></svg>
+        Cão
+      </div>
+      <div class="switch-option" data-val="gato">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3 8 8h8l4-5-1 7 1.5 3a7.5 7.5 0 1 1-15 0L4 10 4 3Zm4.5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-6.2 4.4c1 .7 2 1 2.7 1s1.7-.3 2.7-1"/></svg>
+        Gato
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><span class="line"></span> Role para explorar</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Delivery</span><span>Farmácia</span><span>Aquarismo</span><span>Cosméticos e Cuidados</span><span>Programa Fidelidade</span><span>Eventos</span>
+  </div>
+</div>
+
+<!-- ================= SOBRE ================= -->
+<section class="about section-pad" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <video src="assets/videos/apresentaçao-de-loja.mp4" autoplay muted loop playsinline></video>
+      <div class="float-card c1"><span class="num">2018</span><span class="lbl">no bairro</span></div>
+      <div class="float-card c2"><span class="num">★4.6</span><span class="lbl">avaliação média</span></div>
+    </div>
+    <div class="about-copy">
+      <span class="tag">Quem somos</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px);margin-bottom:26px;">Desde 2018 cuidando de quem não troca a gente por nada.</h2>
+      <p>O Market Pet nasceu na Vila Ré para ser mais do que um pet shop: um lugar em que cada bicho é recebido como se fosse de casa. Aqui, ração, farmácia, aquarismo e produtos de cuidado dividem espaço com atendimento de gente que entende do assunto.</p>
+      <p>E quando bate aquele desespero — a ração acabou e o pet não quer saber de esperar — a gente resolve pelo delivery, rapidinho.</p>
+      <div class="about-stats">
+        <div><strong>6+</strong><span>anos de bairro</span></div>
+        <div><strong>1.8k+</strong><span>tutores na comunidade</span></div>
+        <div><strong>5</strong><span>serviços sob um teto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="services section-pad" id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">O que oferecemos</span>
+      <h2>Tudo que seu pet precisa, em um só endereço.</h2>
+      <p>Da ração ao aquário, do banho ao remédio — organizamos os nossos serviços pra você achar rapidinho o que precisa.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-5.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14M5 11v7a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-7"/></svg></div>
+        <h3>Delivery</h3>
+        <p>Peça pelo WhatsApp e a gente leva até a sua porta — inclusive aquela ração que acabou de última hora.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M9 5h6M8 12h8M6 9h12l1 11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 9Z"/></svg></div>
+        <h3>Farmácia</h3>
+        <p>Medicamentos, antiparasitários e suplementos com orientação de quem conhece cada caso.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15c3-6 13-6 16 0M6 11c1-1.4 2.6-2.2 4-2.6M4 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm16 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></div>
+        <h3>Aquarismo</h3>
+        <p>Peixes, plantas e equipamentos para montar e manter o aquário dos seus sonhos.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 21-1.5-1.4C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.1L12 21Z"/></svg></div>
+        <h3>Fidelidade</h3>
+        <p>Cada compra soma pontos e vira desconto — porque quem é fiel merece mimo de volta.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3.5 9h17M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg></div>
+        <h3>Eventos</h3>
+        <p>Feirinhas de adoção, vacinação e ações especiais direto na loja — de olho no calendário.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUTOS (toggle cão/gato) ================= -->
+<section class="gallery section-pad" id="produtos">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:36px;">
+      <span class="tag">Feito sob medida</span>
+      <h2>Produtos pensados pra cada espécie.</h2>
+      <p>Rações, petiscos, brinquedos e itens de cuidado — selecione a espécie e veja o que temos disponível na loja.</p>
+    </div>
+    <div class="gallery-switch" id="gallerySwitch" data-active="cao">
+      <div class="g-thumb"></div>
+      <button class="active" data-val="cao">Para cães</button>
+      <button data-val="gato">Para gatos</button>
+    </div>
+    <div class="product-video reveal">
+      <video src="assets/videos/petiscos-caes.mp4" autoplay muted loop playsinline></video>
+      <span class="product-video-caption">Direto da loja: nossas prateleiras de petiscos</span>
+    </div>
+  </div>
+  <div class="gallery-track-wrap wrap">
+    <div class="gallery-track" id="galleryTrack">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= HORÁRIO / CONTATO ================= -->
+<section class="hours section-pad" id="horario">
+  <div class="wrap hours-grid">
+    <div>
+      <span class="tag" style="color:var(--orange);">Horário de funcionamento</span>
+      <h2 style="color:var(--cream);font-size:clamp(30px,3.6vw,44px);margin-bottom:34px;">A gente tá por aqui esperando vocês dois.</h2>
+      <ul class="hours-list">
+        <li><strong>Segunda a Sexta</strong><span>09h – 20h</span></li>
+        <li><strong>Sábado</strong><span>09h – 19h</span></li>
+        <li><strong>Domingo e Feriados</strong><span>09h – 13h</span></li>
+      </ul>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><h4>Endereço</h4><p>Rua Itinguçu, 1281 — Vila Ré, São Paulo/SP</p></div>
+      </div>
+      <div class="contact-row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg></div>
+        <div><h4>Telefone / WhatsApp</h4><p><a href="https://wa.me/5511945531379" target="_blank">(11) 94553-1379</a> · 2589-0909</p></div>
+      </div>
+      <div class="contact-row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="m3 8 8.4 5.6a2 2 0 0 0 2.2 0L22 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z"/></svg></div>
+        <div><h4>Instagram</h4><p><a href="https://www.instagram.com/market_pet_/" target="_blank">@market_pet_</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="testimonials section-pad" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Quem já veio, aprova</span>
+      <h2>Tutores satisfeitos, patinhas felizes.</h2>
+    </div>
+  </div>
+  <div class="t-track-wrap wrap">
+    <div class="t-track" id="tTrack">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Atendimento rápido no delivery — pedi a ração às 19h e chegou ainda na mesma noite. Salvou o jantar do meu cachorro!"</p>
+        <div class="t-who"><div class="t-avatar">R</div><div><strong>Renata M.</strong><span>cliente desde 2021</span></div></div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Equipe muito atenciosa com o aquarismo, me ajudaram a montar tudo do zero e ainda dão dicas de manutenção."</p>
+        <div class="t-who"><div class="t-avatar">L</div><div><strong>Lucas F.</strong><span>cliente desde 2022</span></div></div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Os produtos de cuidado que compro lá deixaram o pelo do meu gato muito mais macio. A equipe sempre indica certinho o que combina com cada bicho."</p>
+        <div class="t-who"><div class="t-avatar">C</div><div><strong>Camila S.</strong><span>cliente desde 2020</span></div></div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"O programa de fidelidade já me deu mais de um desconto bom. Vale muito a pena ser cliente frequente."</p>
+        <div class="t-who"><div class="t-avatar">P</div><div><strong>Paulo H.</strong><span>cliente desde 2023</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="cta-final">
+  <div class="wrap">
+    <h2>A ração acabou? A gente leva até você, hoje mesmo.</h2>
+    <p>Chame no WhatsApp e receba seu pedido sem sair de casa — rapidez de quem é vizinho de verdade.</p>
+    <a href="https://wa.me/5511945531379" target="_blank" class="btn-primary">
+      Chamar no WhatsApp
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/brand/market-pet-logo.jpg" alt="Market Pet" class="footer-logo-img">
+        <p>A segunda casa do seu melhor amigo. Rua Itinguçu, 1281 — Vila Ré, São Paulo/SP.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#horario">Horário</a>
+      </div>
+      <div class="footer-col">
+        <h5>Serviços</h5>
+        <a href="#servicos">Delivery</a>
+        <a href="#servicos">Farmácia</a>
+        <a href="#servicos">Aquarismo</a>
+        <a href="#servicos">Fidelidade</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <a href="https://wa.me/5511945531379" target="_blank">(11) 94553-1379</a>
+        <a href="tel:1125890909">2589-0909</a>
+        <a href="https://www.instagram.com/market_pet_/" target="_blank">@market_pet_</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Market Pet · Protótipo de landing page</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/market_pet_/" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--cream)"><path d="M12 2c2.7 0 3.1 0 4.1.06 1.1.05 1.8.2 2.4.45.7.27 1.2.6 1.7 1.1.5.5.9 1 1.1 1.7.25.6.4 1.3.45 2.4.06 1 .06 1.4.06 4.1s0 3.1-.06 4.1c-.05 1.1-.2 1.8-.45 2.4-.27.7-.6 1.2-1.1 1.7-.5.5-1 .9-1.7 1.1-.6.25-1.3.4-2.4.45-1 .06-1.4.06-4.1.06s-3.1 0-4.1-.06c-1.1-.05-1.8-.2-2.4-.45a4.6 4.6 0 0 1-1.7-1.1 4.6 4.6 0 0 1-1.1-1.7c-.25-.6-.4-1.3-.45-2.4C2 15.1 2 14.7 2 12s0-3.1.06-4.1c.05-1.1.2-1.8.45-2.4.27-.7.6-1.2 1.1-1.7.5-.5 1-.9 1.7-1.1.6-.25 1.3-.4 2.4-.45C8.9 2 9.3 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/></svg></a>
+        <a href="https://wa.me/5511945531379" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--cream)"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.3 4.9 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+/* -------- NAV: scroll state + scroll-spy -------- */
+const nav = document.getElementById('nav');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = ['sobre','servicos','produtos','horario','depoimentos'].map(id=>document.getElementById(id));
+
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+sections.forEach((sec, i)=>{
+  ScrollTrigger.create({
+    trigger: sec,
+    start: 'top center',
+    end: 'bottom center',
+    onEnter: ()=> setActive(i),
+    onEnterBack: ()=> setActive(i),
+  });
+});
+function setActive(i){
+  navLinks.forEach(a=>a.classList.remove('active'));
+  if(navLinks[i]) navLinks[i].classList.add('active');
+}
+
+/* -------- HERO reveal on load -------- */
+gsap.from('.eyebrow, .hero h1, .hero-sub, .hero-actions', {
+  y: 40, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out', delay: 0.15
+});
+gsap.from('.pet-switch', {opacity:0, y:20, duration:1, delay:0.7, ease:'power3.out'});
+gsap.from('.hero-blob', {scale:0.7, opacity:0, duration:1.4, ease:'power3.out'});
+
+/* -------- Scattered paw prints in hero -------- */
+const pawSvg = (x,y,r,s)=>`<svg style="left:${x}%;top:${y}%;transform:rotate(${r}deg);width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="#FFF6EA"><path d="M8.5 8.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11-1a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM6 13a2.3 2.3 0 1 1-4 0 2.3 2.3 0 0 1 4 0Zm16 0a2.3 2.3 0 1 1-4 0 2.3 2.3 0 0 1 4 0Zm-8-2c-3 0-6.5 2.6-6.5 6.2 0 2.4 1.8 3.8 3.9 3.8 1.1 0 1.9-.5 2.6-.5s1.5.5 2.6.5c2.1 0 3.9-1.4 3.9-3.8 0-3.6-3.5-6.2-6.5-6.2Z"/></svg>`;
+const heroPaws = document.getElementById('heroPaws');
+const positions = [[10,20,20,30],[25,60,-15,22],[45,15,40,26],[65,70,10,34],[80,30,-30,24],[15,80,60,28],[90,60,-10,20]];
+heroPaws.innerHTML = positions.map(p=>pawSvg(...p)).join('');
+
+/* -------- Marquee (duplicate for seamless loop) -------- */
+const marquee = document.getElementById('marqueeTrack');
+marquee.innerHTML += marquee.innerHTML;
+gsap.to(marquee, {xPercent:-50, duration:22, ease:'none', repeat:-1});
+
+/* -------- Section reveals -------- */
+document.querySelectorAll('.reveal').forEach(el=>{
+  gsap.to(el, {
+    opacity:1, y:0, duration:1, ease:'power3.out',
+    scrollTrigger: { trigger: el, start:'top 85%' }
+  });
+});
+gsap.utils.toArray('.service-card').forEach((el,i)=>{
+  gsap.from(el, {
+    opacity:0, y:50, duration:.8, ease:'power3.out', delay: i*0.05,
+    scrollTrigger:{ trigger: el, start:'top 88%' }
+  });
+});
+gsap.utils.toArray('.hours-list li').forEach((el,i)=>{
+  gsap.from(el, {
+    opacity:0, x:-30, duration:.7, ease:'power3.out', delay:i*0.08,
+    scrollTrigger:{ trigger: el, start:'top 90%' }
+  });
+});
+gsap.from('.section-head', {
+  opacity:0, y:30, duration:1, ease:'power3.out',
+  scrollTrigger:{ trigger:'.section-head', start:'top 88%' }
+});
+
+/* -------- Hero pet switch: cão / gato -------- */
+const petSwitch = document.getElementById('petSwitch');
+petSwitch.addEventListener('click', (e)=>{
+  const opt = e.target.closest('.switch-option');
+  if(!opt) return;
+  const val = opt.dataset.val;
+  petSwitch.dataset.pet = val;
+  petSwitch.querySelectorAll('.switch-option').forEach(o=>o.classList.toggle('on', o===opt));
+  const orange = val==='gato' ? '#FF9A4D' : '#FF7A1E';
+  gsap.to('.hero-blob', {duration:.8, backgroundColor:'transparent'});
+  document.documentElement.style.setProperty('--orange', orange);
+});
+
+/* -------- Gallery: cão / gato content -------- */
+const galleryData = {
+  cao: [
+    {tag:'Ração', name:'N&D Tropical Selection', desc:'Frango, cereais e frutas tropicais', img:'assets/products/Racao-N-D-Tropical-Selection-Caes-Adultos-Medium-e-Maxi-Frango-com-selo.webp'},
+    {tag:'Ração', name:'N&D White Monoprotein', desc:'Pelagem branca, macia e brilhante', img:'assets/products/Racao-N-D-White-para-Caes-Adultos-Racas-Medias-e-Grandes.webp'},
+    {tag:'Ração clínica', name:'Premier Hipoalergênico', desc:'Cordeiro e arroz, cuidado da pele', img:'assets/products/premier-hipo-hidro.webp'},
+    {tag:'Ração veterinária', name:'Royal Canin Hypoallergenic', desc:'Nutrição clínica para pele sensível', img:'assets/products/royal-hypo.png'},
+    {tag:'Ração clínica', name:'Vet Life Hepatic', desc:'Suporte à função hepática', img:'assets/products/vet-life-hepatic-caes.webp'},
+    {tag:'Petisco', name:'Dentastix Pedigree', desc:'Higiene bucal, tripla ação', img:'assets/products/dentastix.png'},
+    {tag:'Petisco', name:'Cookie Premier Sênior', desc:'Biscoito nutritivo para cães idosos', img:'assets/products/petiscos-premier-cookie-senior-para-caes-idosos-250g-9541.jpg'},
+    {tag:'Brinquedo', name:'Kong Classic', desc:'Resistente, ideal para recheio', img:'assets/products/kong-classic.jpg'},
+    {tag:'Brinquedo', name:'Ossinho Sonoro', desc:'Textura para higiene dental', img:'assets/products/brinquedo_para_caes_desenhos_de_ossinhos_e_patas_azul_709_1_a92514b2d69a84f032879670f0b6d82d.webp'},
+    {tag:'Brinquedo', name:'Macaco de Pelúcia', desc:'Macio, ótimo para brincadeiras', img:'assets/products/macaco-caes-brinquedo.jpg'},
+    {tag:'Brinquedo', name:'Coxinha de Pelúcia', desc:'Resistente, formato divertido', img:'assets/products/frango-carne-pelucia.jpg'},
+    {tag:'Conforto', name:'Cama Coroa Azul', desc:'Estrutura confortável com almofada', img:'assets/products/cama_pet_para_cachorro_coroa_azul_tamanho_p_45x45_25_1_346e1a1a92980910d352148297d30ccc.webp'},
+    {tag:'Conforto', name:'Caminha Bege', desc:'Estrutura confortável e sofisticada', img:'assets/products/csminha-bege.webp'},
+    {tag:'Higiene', name:'Tapete Higiênico Super Secão', desc:'30 unidades, perfume citrus', img:'assets/products/tapete-higienico-secao.jpg'},
+  ],
+  gato: [
+    {tag:'Ração', name:'N&D Prime Adult Cat', desc:'Frango e romã, sem cereais', img:'assets/products/n&d-gatos-frango-prime.webp'},
+    {tag:'Ração', name:'Premier Gatos Light', desc:'Sabor salmão, ambientes internos', img:'assets/products/premier_ligth_capa.png'},
+    {tag:'Petisco', name:'Origens Pele e Pelagem', desc:'Sabor frango, cuidado oral', img:'assets/products/origens-petiscos-gatos-pelagem.jpg'},
+    {tag:'Petisco', name:'Whiskas Anti Bola de Pelo', desc:'Deliciosos e crocantes', img:'assets/products/whiskas-petiscos.jpg'},
+    {tag:'Higiene', name:'Areia Pipicat Classic', desc:'Grãos finos, torrões firmes, 4kg', img:'assets/products/Areia-de-Gato-Pipicat-4Kg.webp'},
+    {tag:'Higiene', name:'Areia Viva Verde', desc:'Feita de planta, sem mineral', img:'assets/products/viva-verde.jpg'},
+  ]
+};
+const galleryTrack = document.getElementById('galleryTrack');
+function renderGallery(pet){
+  galleryTrack.innerHTML = galleryData[pet].map(item=>`
+    <div class="gallery-item">
+      <div class="g-photo"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
+      <div class="g-caption">
+        <span class="g-tag">${item.tag}</span>
+        <span class="g-name">${item.name}</span>
+        <p>${item.desc}</p>
+      </div>
+    </div>
+  `).join('');
+  gsap.from('.gallery-item', {opacity:0, y:24, stagger:0.05, duration:.6, ease:'power3.out'});
+}
+renderGallery('cao');
+
+const gallerySwitch = document.getElementById('gallerySwitch');
+gallerySwitch.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const val = btn.dataset.val;
+  gallerySwitch.dataset.active = val;
+  gallerySwitch.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b===btn));
+  renderGallery(val);
+});
+
+/* -------- Draggable-ish horizontal scroll for gallery & testimonials (simple wheel->x) -------- */
+[document.querySelector('.gallery-track-wrap'), document.querySelector('.t-track-wrap')].forEach(wrap=>{
+  wrap.addEventListener('wheel', (e)=>{
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+      wrap.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, {passive:false});
+});
+
+/* -------- Mobile nav (simple fallback: smooth scroll only, no complex hamburger for prototype) -------- */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      gsap.to(window, {duration:1, scrollTo:{y:target, offsetY:80}, ease:'power3.inOut'});
+    }
+  });
+});
+</script>
+</body>
+</html>
