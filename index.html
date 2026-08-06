@@ -101,46 +101,84 @@
   }
   .nav-cta:hover{transform:translateY(-2px);background:var(--orange-deep);}
   .nav-toggle{
+    position:relative;
     display:none; flex-direction:column; justify-content:center; gap:5px;
-    width:44px;height:44px;border-radius:50%;background:rgba(24,18,13,.06);
+    width:46px;height:46px;border-radius:50%;background:rgba(255,246,234,.12);
     align-items:center;flex-shrink:0;
+    transition:background .35s var(--ease), transform .3s var(--ease);
   }
+  .nav-toggle:hover{transform:scale(1.06);}
+  .nav-toggle:active{transform:scale(.94);}
   .nav-toggle span{
-    width:20px;height:2px;background:var(--black);border-radius:2px;
-    transition:transform .35s var(--ease), opacity .35s var(--ease);
+    width:19px;height:2px;background:var(--cream);border-radius:2px;
+    transition:transform .4s var(--ease), opacity .3s var(--ease), background .35s var(--ease);
   }
+  header.nav.scrolled .nav-toggle{background:rgba(24,18,13,.06);}
+  header.nav.scrolled .nav-toggle span{background:var(--black);}
+  .nav-toggle.open{background:var(--orange);}
+  .nav-toggle.open span{background:var(--black) !important;}
   .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(2){opacity:0;transform:scaleX(0);}
   .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
   /* ---------- MOBILE MENU ---------- */
   .mobile-menu{
-    position:fixed;inset:0;z-index:999;background:var(--black);
+    position:fixed;inset:0;z-index:999;background:var(--black);overflow:hidden;
     display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;
     padding:0 40px;
     opacity:0;visibility:hidden;pointer-events:none;
-    transition:opacity .45s var(--ease), visibility .45s var(--ease);
+    transition:opacity .5s var(--ease), visibility .5s var(--ease);
   }
   .mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;}
+  .mobile-menu::before{
+    content:'';position:absolute;top:-25%;right:-30%;width:75vw;height:75vw;max-width:640px;max-height:640px;
+    background:radial-gradient(circle at 35% 35%, var(--orange) 0%, var(--orange-deep) 50%, transparent 72%);
+    opacity:.28;filter:blur(20px);border-radius:50%;
+    transform:scale(.7);transition:transform 1s var(--ease), opacity 1s var(--ease);
+  }
+  .mobile-menu::after{
+    content:'';position:absolute;bottom:-20%;left:-20%;width:55vw;height:55vw;max-width:420px;max-height:420px;
+    background:radial-gradient(circle, var(--yellow) 0%, transparent 70%);
+    opacity:.08;filter:blur(30px);border-radius:50%;
+  }
+  .mobile-menu.open::before{transform:scale(1);opacity:.4;}
+  .mobile-menu-index{
+    position:absolute;top:26px;left:40px;color:rgba(255,246,234,.35);
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    opacity:0;transition:opacity .6s var(--ease) .1s;
+  }
+  .mobile-menu.open .mobile-menu-index{opacity:1;}
+  .mobile-menu nav{position:relative;z-index:1;display:flex;flex-direction:column;}
   .mobile-menu a{
-    color:var(--cream);font-family:'Baloo 2';font-weight:700;font-size:32px;
-    padding:14px 0;opacity:0;transform:translateY(18px);
-    transition:opacity .5s var(--ease), transform .5s var(--ease), color .3s;
+    position:relative;color:var(--cream);font-family:'Baloo 2';font-weight:700;font-size:34px;
+    padding:12px 0;opacity:0;transform:translateY(22px);
+    transition:opacity .55s var(--ease), transform .55s var(--ease), color .3s;
+  }
+  .mobile-menu a::after{
+    content:'';position:absolute;left:0;bottom:6px;height:2px;width:0;background:var(--orange);
+    transition:width .4s var(--ease);
+  }
+  .mobile-menu a:hover::after, .mobile-menu a:focus-visible::after{width:38px;}
+  .mobile-menu a span.mm-num{
+    font-family:'Plus Jakarta Sans';font-size:13px;font-weight:700;color:var(--orange);
+    margin-right:14px;vertical-align:middle;
   }
   .mobile-menu.open a{opacity:1;transform:translateY(0);}
-  .mobile-menu.open a:nth-child(1){transition-delay:.08s;}
-  .mobile-menu.open a:nth-child(2){transition-delay:.14s;}
-  .mobile-menu.open a:nth-child(3){transition-delay:.2s;}
-  .mobile-menu.open a:nth-child(4){transition-delay:.26s;}
-  .mobile-menu.open a:nth-child(5){transition-delay:.32s;}
+  .mobile-menu.open a:nth-child(1){transition-delay:.1s;}
+  .mobile-menu.open a:nth-child(2){transition-delay:.16s;}
+  .mobile-menu.open a:nth-child(3){transition-delay:.22s;}
+  .mobile-menu.open a:nth-child(4){transition-delay:.28s;}
+  .mobile-menu.open a:nth-child(5){transition-delay:.34s;}
   .mobile-menu a:hover{color:var(--orange);}
   .mobile-menu .mobile-cta{
-    margin-top:28px;background:var(--orange);color:var(--black);
+    position:relative;z-index:1;
+    margin-top:30px;background:var(--orange);color:var(--black);
     padding:16px 30px;border-radius:100px;font-weight:700;font-size:16px;
     display:inline-flex;align-items:center;gap:10px;
     opacity:0;transform:translateY(18px);
-    transition:opacity .5s var(--ease) .38s, transform .5s var(--ease) .38s;
+    transition:opacity .5s var(--ease) .4s, transform .5s var(--ease) .4s, background .3s;
   }
+  .mobile-menu .mobile-cta:hover{background:var(--yellow);}
   .mobile-menu.open .mobile-cta{opacity:1;transform:translateY(0);}
   body.menu-open{overflow:hidden;}
 
@@ -333,6 +371,22 @@
   .section-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:60px;}
   .section-head-row .section-head{margin-bottom:0;}
   .carousel-nav{display:flex;gap:10px;flex-shrink:0;}
+  .carousel-shell{position:relative;}
+  .carousel-nav-float{
+    position:absolute;top:18px;right:calc(40px + 18px);z-index:6;
+    background:rgba(24,18,13,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,246,234,.16);border-radius:100px;padding:5px;gap:3px;
+    box-shadow:0 10px 30px rgba(24,18,13,.22);
+  }
+  .carousel-nav-float .carousel-btn{
+    width:38px;height:38px;background:transparent;box-shadow:none;
+  }
+  .carousel-nav-float .carousel-btn svg{color:var(--cream);}
+  .carousel-nav-float .carousel-btn:hover{background:var(--orange);transform:none;}
+  .carousel-nav-float .carousel-btn:hover svg{color:var(--black);}
+  .carousel-nav-float .carousel-btn.carousel-prev:hover svg{transform:translateX(-1px);}
+  .carousel-nav-float .carousel-btn.carousel-next:hover svg{transform:translateX(1px);}
+  .carousel-nav-float .carousel-btn:disabled{opacity:.28;}
   .carousel-btn{
     width:48px;height:48px;border-radius:50%;background:var(--white);
     display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(24,18,13,.1);
@@ -461,6 +515,7 @@
     .pet-switch{right:24px;bottom:24px;}
     .gallery-track-wrap{margin:0 -24px;padding:0 24px;}
     .section-head-row{margin-bottom:44px;}
+    .carousel-nav-float{right:calc(24px + 12px);top:14px;}
   }
 
   /* Small tablet / large phone */
@@ -505,6 +560,9 @@
     .gallery-toolbar{gap:16px;}
     .carousel-btn{width:40px;height:40px;}
     .carousel-btn svg{width:15px;height:15px;}
+    .carousel-nav-float{top:10px;right:calc(18px + 10px);padding:4px;}
+    .carousel-nav-float .carousel-btn{width:34px;height:34px;}
+    .carousel-nav-float .carousel-btn svg{width:14px;height:14px;}
     .section-head-row{margin-bottom:32px;}
     .product-video{max-width:100%;}
     .product-video video{height:200px;}
@@ -554,11 +612,14 @@
 
 <!-- ================= MENU MOBILE ================= -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#sobre">Sobre</a>
-  <a href="#servicos">Serviços</a>
-  <a href="#produtos">Produtos</a>
-  <a href="#horario">Horário</a>
-  <a href="#depoimentos">Avaliações</a>
+  <span class="mobile-menu-index">Menu · Market Pet</span>
+  <nav>
+    <a href="#sobre"><span class="mm-num">01</span>Sobre</a>
+    <a href="#servicos"><span class="mm-num">02</span>Serviços</a>
+    <a href="#produtos"><span class="mm-num">03</span>Produtos</a>
+    <a href="#horario"><span class="mm-num">04</span>Horário</a>
+    <a href="#depoimentos"><span class="mm-num">05</span>Avaliações</a>
+  </nav>
   <a href="https://wa.me/5511945531379" target="_blank" class="mobile-cta">
     Peça pelo WhatsApp
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -687,23 +748,25 @@
         <button class="active" data-val="cao">Para cães</button>
         <button data-val="gato">Para gatos</button>
       </div>
-      <div class="carousel-nav">
-        <button class="carousel-btn carousel-prev" id="galleryPrev" aria-label="Produto anterior">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <button class="carousel-btn carousel-next" id="galleryNext" aria-label="Próximo produto">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
     </div>
     <div class="product-video reveal">
       <video src="assets/videos/petiscos-caes.mp4" autoplay muted loop playsinline></video>
       <span class="product-video-caption">Direto da loja: nossas prateleiras de petiscos</span>
     </div>
   </div>
-  <div class="carousel-track-wrap gallery-track-wrap wrap" id="galleryTrackWrap">
-    <div class="gallery-track" id="galleryTrack">
-      <!-- populated by JS -->
+  <div class="carousel-shell">
+    <div class="carousel-nav carousel-nav-float">
+      <button class="carousel-btn carousel-prev" id="galleryPrev" aria-label="Produto anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="carousel-btn carousel-next" id="galleryNext" aria-label="Próximo produto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="carousel-track-wrap gallery-track-wrap wrap" id="galleryTrackWrap">
+      <div class="gallery-track" id="galleryTrack">
+        <!-- populated by JS -->
+      </div>
     </div>
   </div>
 </section>
@@ -745,17 +808,18 @@
         <span class="tag">Quem já veio, aprova</span>
         <h2>Tutores satisfeitos, patinhas felizes.</h2>
       </div>
-      <div class="carousel-nav">
-        <button class="carousel-btn carousel-prev" id="testimonialPrev" aria-label="Depoimento anterior">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <button class="carousel-btn carousel-next" id="testimonialNext" aria-label="Próximo depoimento">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
     </div>
   </div>
-  <div class="carousel-track-wrap t-track-wrap wrap" id="tTrackWrap">
+  <div class="carousel-shell">
+    <div class="carousel-nav carousel-nav-float">
+      <button class="carousel-btn carousel-prev" id="testimonialPrev" aria-label="Depoimento anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="carousel-btn carousel-next" id="testimonialNext" aria-label="Próximo depoimento">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="carousel-track-wrap t-track-wrap wrap" id="tTrackWrap">
     <div class="t-track" id="tTrack">
       <div class="t-card">
         <div class="t-stars">★★★★★</div>
@@ -777,6 +841,7 @@
         <p>"O programa de fidelidade já me deu mais de um desconto bom. Vale muito a pena ser cliente frequente."</p>
         <div class="t-who"><div class="t-avatar">P</div><div><strong>Paulo H.</strong><span>cliente desde 2023</span></div></div>
       </div>
+    </div>
     </div>
   </div>
 </section>
